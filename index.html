@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCS-152 Web Design — Study Compendium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --parchment: #F5EDD8;
+    --parchment-dark: #EDE0C0;
+    --parchment-deeper: #E8D5A8;
+    --sepia: #3D2B1F;
+    --sepia-light: #6B4C38;
+    --sepia-faint: #9B7B65;
+    --crimson: #8B1A1A;
+    --crimson-light: #B52B2B;
+    --teal: #1A5C5C;
+    --teal-light: #2A8080;
+    --teal-faint: #E0F0F0;
+    --blue-ink: #1A3A6B;
+    --blue-light: #E8EFF8;
+    --ruled-line: rgba(61,43,31,0.12);
+    --margin-stripe: #8B1A1A;
+    --font-display: 'IM Fell English', Georgia, serif;
+    --font-body: 'Lora', Georgia, serif;
+    --font-mono: 'Courier Prime', 'Courier New', monospace;
+  }
+ 
+  html { font-size: 16px; scroll-behavior: smooth; }
+ 
+  body {
+    background-color: #D4C5A9;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0, transparent 60px, rgba(139,26,26,0.08) 60px, rgba(139,26,26,0.08) 62px),
+      linear-gradient(180deg, #C8BAA0 0%, #D4C5A9 100%);
+    font-family: var(--font-body);
+    color: var(--sepia);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+ 
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--parchment);
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      var(--ruled-line) 31px,
+      var(--ruled-line) 32px
+    );
+    border-bottom: 3px solid var(--sepia-light);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .site-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--margin-stripe);
+  }
+ 
+  .site-header .ornament {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--sepia-faint);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+ 
+  .site-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--sepia);
+    font-style: italic;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+ 
+  .site-header .subtitle {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--sepia-light);
+    font-style: italic;
+    margin-bottom: 0.8rem;
+  }
+ 
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-top: 0.8rem;
+  }
+ 
+  .header-rule span { width: 60px; height: 1px; background: var(--sepia-light); display: block; }
+  .header-rule .diamond { width: 6px; height: 6px; background: var(--crimson); transform: rotate(45deg); display: block; }
+ 
+  /* ── TAB NAVIGATION ── */
+  .tabs-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--parchment-dark);
+    border-bottom: 2px solid var(--sepia-light);
+    box-shadow: 0 2px 8px rgba(61,43,31,0.15);
+  }
+ 
+  .tabs-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 0 0.5rem;
+    gap: 2px;
+  }
+ 
+  .tabs-strip::-webkit-scrollbar { height: 3px; }
+  .tabs-strip::-webkit-scrollbar-thumb { background: var(--sepia-light); }
+ 
+  .tab-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--sepia-faint);
+    background: var(--parchment-deeper);
+    border: 1px solid var(--parchment-dark);
+    border-bottom: none;
+    padding: 0.55rem 1rem 0.45rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    bottom: -2px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.03em;
+  }
+ 
+  .tab-btn:hover { background: var(--parchment); color: var(--sepia); }
+ 
+  .tab-btn.active {
+    background: var(--parchment);
+    color: var(--sepia);
+    border-color: var(--sepia-light);
+    font-weight: 700;
+    border-bottom-color: var(--parchment);
+    z-index: 2;
+  }
+ 
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--parchment);
+  }
+ 
+  /* ── MAIN CONTENT ── */
+  .main-content { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+ 
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+ 
+  /* ── PAPER CARD ── */
+  .paper-card {
+    background: var(--parchment);
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      var(--ruled-line) 31px,
+      var(--ruled-line) 32px
+    );
+    border: 1px solid var(--parchment-dark);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 2rem 2rem 2rem 3rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+    box-shadow: 2px 4px 12px rgba(61,43,31,0.12), -1px 0 0 rgba(61,43,31,0.05);
+  }
+ 
+  /* margin stripe */
+  .paper-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 56px;
+    border-right: 2px solid rgba(139,26,26,0.35);
+    background: rgba(139,26,26,0.03);
+    border-radius: 0 0 0 0;
+  }
+ 
+  /* hole punches */
+  .paper-card::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0; bottom: 0;
+    width: 20px;
+    background:
+      radial-gradient(circle 9px at center, var(--parchment-dark) 7px, transparent 7px) 0 18% / 20px 20px no-repeat,
+      radial-gradient(circle 9px at center, var(--parchment-dark) 7px, transparent 7px) 0 50% / 20px 20px no-repeat,
+      radial-gradient(circle 9px at center, var(--parchment-dark) 7px, transparent 7px) 0 82% / 20px 20px no-repeat;
+  }
+ 
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--sepia);
+    border-bottom: 1px solid var(--sepia-light);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+ 
+  .section-heading .para {
+    color: var(--teal);
+    font-style: normal;
+    margin-right: 0.4rem;
+  }
+ 
+  /* ── QUESTION BLOCK ── */
+  .question-block { margin-bottom: 1.2rem; }
+ 
+  .question-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    cursor: pointer;
+    padding: 0.6rem 0.8rem 0.6rem 0;
+    border-radius: 4px;
+    transition: background 0.15s;
+    user-select: none;
+  }
+ 
+  .question-header:hover { background: rgba(26,92,92,0.06); }
+ 
+  .q-number {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--crimson);
+    min-width: 2.5rem;
+    flex-shrink: 0;
+  }
+ 
+  .q-text {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    color: var(--sepia);
+    font-weight: 600;
+    line-height: 1.45;
+    flex: 1;
+  }
+ 
+  .toggle-icon {
+    font-size: 0.65rem;
+    color: var(--teal);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    margin-left: 0.4rem;
+  }
+ 
+  .question-header.open .toggle-icon { transform: rotate(90deg); }
+ 
+  /* ── ANSWER BOX ── */
+  .answer-box {
+    display: none;
+    margin: 0.5rem 0 0.8rem 2.6rem;
+    padding: 0.9rem 1rem 0.9rem 1.2rem;
+    border-left: 3px solid var(--teal);
+    background: rgba(26,92,92,0.04);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--sepia);
+  }
+ 
+  .answer-box.open { display: block; animation: slideDown 0.2s ease; }
+ 
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* ── ANSWER CONTENT ELEMENTS ── */
+  .answer-box p { margin-bottom: 0.7rem; }
+  .answer-box p:last-child { margin-bottom: 0; }
+ 
+  .answer-box ul, .answer-box ol {
+    margin: 0.4rem 0 0.7rem 1.2rem;
+  }
+ 
+  .answer-box li { margin-bottom: 0.3rem; }
+ 
+  .label-teal {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+    margin-top: 0.6rem;
+  }
+ 
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--blue-light);
+    border: 1px solid rgba(26,58,107,0.2);
+    border-left: 3px solid var(--blue-ink);
+    border-radius: 0 4px 4px 0;
+    padding: 0.75rem 1rem;
+    margin: 0.6rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--blue-ink);
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+  }
+ 
+  /* ── MARGIN NOTE ── */
+  .margin-note {
+    display: flex;
+    gap: 0.6rem;
+    background: #FEFAE8;
+    border: 1px dashed rgba(139,26,26,0.3);
+    border-radius: 4px;
+    padding: 0.6rem 0.8rem;
+    margin: 0.6rem 0;
+    font-style: italic;
+    font-size: 0.87rem;
+    color: var(--sepia-light);
+  }
+ 
+  .margin-note .pencil { font-size: 1rem; flex-shrink: 0; }
+ 
+  /* ── COMPARISON TABLE ── */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 0.6rem 0;
+  }
+ 
+  .comparison-table th {
+    background: rgba(26,92,92,0.12);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    border-bottom: 2px solid var(--teal);
+  }
+ 
+  .comparison-table td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid rgba(61,43,31,0.1);
+    vertical-align: top;
+  }
+ 
+  .comparison-table tr:nth-child(even) td { background: rgba(26,92,92,0.03); }
+ 
+  /* ── PAPER TITLE ── */
+  .paper-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--crimson);
+    font-style: italic;
+    margin-bottom: 0.3rem;
+  }
+ 
+  .paper-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--sepia-faint);
+    margin-bottom: 1.4rem;
+    letter-spacing: 0.04em;
+  }
+ 
+  /* ── KEYWORD HIGHLIGHT ── */
+  .kw { color: var(--teal); font-weight: 600; }
+  .kw-red { color: var(--crimson); font-weight: 600; }
+ 
+  /* ── INTRO CARD ── */
+  .intro-card {
+    background: var(--parchment);
+    border: 1px solid var(--parchment-dark);
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+ 
+  .intro-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--sepia);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+ 
+  .intro-card p {
+    color: var(--sepia-light);
+    font-size: 0.92rem;
+    font-style: italic;
+  }
+ 
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+ 
+  .stat-item { text-align: center; }
+ 
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--crimson);
+    display: block;
+    line-height: 1;
+  }
+ 
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--sepia-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+ 
+  /* ── SUB-DIVIDER ── */
+  .sub-divider {
+    border: none;
+    border-top: 1px dashed rgba(61,43,31,0.2);
+    margin: 1rem 0;
+  }
+ 
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .paper-card { padding: 1.5rem 1.2rem 1.5rem 2.5rem; }
+    .paper-card::before { width: 44px; }
+  }
+</style>
+</head>
+<body>
+ 
+<header class="site-header">
+  <span class="ornament">✦ Examination Preparation Series ✦</span>
+  <h1>BCS-152: Web Designing — II</h1>
+  <p class="subtitle">Previous Year Question Papers with Detailed Long-Answer Solutions</p>
+  <div class="header-rule">
+    <span></span><span class="diamond"></span><span></span><span class="diamond"></span><span></span>
+  </div>
+</header>
+ 
+<nav class="tabs-wrapper" role="navigation" aria-label="Paper navigation">
+  <div class="tabs-strip">
+    <button class="tab-btn active" onclick="switchTab('home', this)">📋 Index</button>
+    <button class="tab-btn" onclick="switchTab('p1', this)">Paper I · 2021</button>
+    <button class="tab-btn" onclick="switchTab('p2', this)">Paper II · 2023</button>
+    <button class="tab-btn" onclick="switchTab('p3', this)">Paper III · Major 22-23</button>
+    <button class="tab-btn" onclick="switchTab('p4', this)">Paper IV · Major 23-24</button>
+    <button class="tab-btn" onclick="switchTab('p5', this)">Paper V · Minor 23-24</button>
+    <button class="tab-btn" onclick="switchTab('p6', this)">Paper VI · Minor 23-24</button>
+    <button class="tab-btn" onclick="switchTab('p7', this)">Paper VII · Web D-2</button>
+    <button class="tab-btn" onclick="switchTab('major', this)">★ Major Solutions</button>
+  </div>
+</nav>
+ 
+<main class="main-content">
+ 
+<!-- ══════════════ HOME ══════════════ -->
+<div id="tab-home" class="tab-panel active">
+  <div class="intro-card">
+    <h2>Study Compendium</h2>
+    <p>Seven examination papers with comprehensive long-answer solutions for BCS-152 Web Designing — II.<br>Covering Node.js · Express.js · MySQL · AWS EC2 · Nginx</p>
+    <div class="stats-row">
+      <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Papers</span></div>
+      <div class="stat-item"><span class="stat-num">40+</span><span class="stat-label">Questions</span></div>
+      <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Core Topics</span></div>
+    </div>
+  </div>
+ 
+  <div class="paper-card">
+    <h2 class="section-heading"><span class="para">§</span> Topic Coverage Overview</h2>
+    <div class="answer-box open" style="margin-left:0; border-left-color: var(--crimson);">
+      <span class="label-teal">Unit 1 — Node.js Fundamentals</span>
+      <p>History & evolution, runtime architecture, V8 engine, asynchronous/event-driven model, callbacks, modules (core, local, third-party), the <span class="kw">fs</span>, <span class="kw">http</span>, <span class="kw">events</span>, <span class="kw">os</span>, <span class="kw">path</span> modules, and the EventEmitter pattern.</p>
+      <span class="label-teal">Unit 2 — Express.js & Web Servers</span>
+      <p>Express.js framework, routing, middleware (types & functions), static file serving, JWT authentication, sessions & cookies, HTTP server creation.</p>
+      <span class="label-teal">Unit 3 — npm & Project Management</span>
+      <p>Node Package Manager, <span class="kw">package.json</span> attributes, installing/uninstalling packages, scripts, setting up the development environment.</p>
+      <span class="label-teal">Unit 4 — Database Connectivity</span>
+      <p>MySQL structure (tables, keys, relationships), connecting Node.js to MySQL, CRUD operations, Mongoose for MongoDB, SQL queries.</p>
+      <span class="label-teal">Unit 5 — Deployment & Infrastructure</span>
+      <p>AWS EC2 (instance types, pricing models, launching), Nginx (web server, reverse proxy, logs), deploying Node.js apps on EC2, S3, RDS, ELB.</p>
+    </div>
+    <div class="margin-note">
+      <span class="pencil">✏️</span>
+      <span>Click any question header to expand its answer. Use the folder tabs above to navigate between papers.</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 1 ══════════════ -->
+<div id="tab-p1" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">BCS-152 · Test-1 Examination 2021–2022</p>
+    <p class="paper-meta">SUBJECT: WEB DESIGNING — II &nbsp;|&nbsp; TYPE: TEST PAPER &nbsp;|&nbsp; YEAR: 2021-22</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Question 1</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(a)</span>
+        <span class="q-text">What is Node.js? Explain the features of Node.js and the callback concept in detail.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Node.js</span> is an open-source, cross-platform JavaScript runtime environment that executes JavaScript on the server side. It is built on the <span class="kw">V8 JavaScript engine</span> used in Google Chrome, enabling developers to create scalable, high-performance applications.</p>
+        <span class="label-teal">Key Features</span>
+        <ul>
+          <li><strong>Asynchronous & Event-Driven:</strong> All APIs are non-blocking — the server moves to the next API without waiting for the previous one to finish.</li>
+          <li><strong>Very Fast:</strong> Built on Google's V8 engine, Node.js code executes at high speed.</li>
+          <li><strong>Single-Threaded but Scalable:</strong> Uses a single-threaded event loop, efficiently handling many concurrent connections.</li>
+          <li><strong>No Buffering:</strong> Applications never buffer data; output is delivered in chunks.</li>
+          <li><strong>Cross-Platform:</strong> Runs on Windows, Linux, and macOS.</li>
+        </ul>
+        <span class="label-teal">Callback Concept</span>
+        <p>A <span class="kw">callback</span> is a function passed as an argument to another function, executed after the parent function completes. In Node.js, callbacks handle asynchronous operations — instead of blocking, Node.js executes the callback once the operation finishes.</p>
+        <div class="code-block">const fs = require('fs');
+fs.readFile('file.txt', 'utf8', (err, data) => {
+  if (err) throw err;
+  console.log(data);  // Runs AFTER file is read
+});
+console.log('This runs FIRST (non-blocking)');</div>
+        <div class="margin-note"><span class="pencil">✏️</span><span>The callback pattern prevents the event loop from blocking — critical for Node.js's performance model.</span></div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(b)</span>
+        <span class="q-text">Components of a Node.js application and how to display files in a directory.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Components of a Node.js Application</span>
+        <ol>
+          <li><strong>Modules:</strong> Logical code units — built-in (<span class="kw">fs</span>, <span class="kw">http</span>) or user-defined.</li>
+          <li><strong>Events:</strong> Core to asynchronous programming in Node.js.</li>
+          <li><strong>Server:</strong> Created via the <span class="kw">http</span> module.</li>
+          <li><strong>Request & Response Objects:</strong> Handle client-server communication.</li>
+          <li><strong>File System Interaction:</strong> Via the <span class="kw">fs</span> module.</li>
+        </ol>
+        <span class="label-teal">Displaying Files in a Directory</span>
+        <div class="code-block">const fs = require('fs');
+const path = './';
+fs.readdir(path, (err, files) => {
+  if (err) throw err;
+  console.log('Files in directory:', files);
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(c)</span>
+        <span class="q-text">Node.js modules — types and how to create them with an example.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Types of Modules</span>
+        <ol>
+          <li><strong>Core Modules:</strong> Built-in — <span class="kw">http</span>, <span class="kw">fs</span>, <span class="kw">path</span>, <span class="kw">events</span>, <span class="kw">os</span></li>
+          <li><strong>Local Modules:</strong> User-defined files</li>
+          <li><strong>Third-party Modules:</strong> Installed via npm — <span class="kw">express</span>, <span class="kw">mongoose</span></li>
+        </ol>
+        <span class="label-teal">Creating a Local Module</span>
+        <div class="code-block">// math.js — module definition
+exports.add = function(a, b) { return a + b; };
+exports.subtract = function(a, b) { return a - b; };</div>
+        <div class="code-block">// main.js — using the module
+const math = require('./math');
+console.log('Addition:', math.add(5, 3));      // 8
+console.log('Subtraction:', math.subtract(5, 3)); // 2</div>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Question 2</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(a)</span>
+        <span class="q-text">What is Express.js and its key features? What is routing and how does it work?</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Express.js</span> is a minimal, flexible Node.js web application framework providing a robust set of features for web and mobile application development.</p>
+        <span class="label-teal">Key Features</span>
+        <ul>
+          <li><strong>Middleware Support:</strong> Enables processing of requests at multiple stages.</li>
+          <li><strong>Routing:</strong> Built-in handling of HTTP requests via URL paths.</li>
+          <li><strong>Template Engines:</strong> Supports Pug, EJS, Handlebars.</li>
+          <li><strong>Easy Database Integration:</strong> Works with MySQL, MongoDB, PostgreSQL.</li>
+        </ul>
+        <span class="label-teal">Routing in Express.js</span>
+        <p>Routing defines how an application responds to client requests for a specific endpoint (URI) and HTTP method (GET, POST, PUT, DELETE).</p>
+        <div class="code-block">const express = require('express');
+const app = express();
+ 
+app.get('/', (req, res) => {
+  res.send('Welcome to Home Page');
+});
+ 
+app.get('/about', (req, res) => {
+  res.send('About Us Page');
+});
+ 
+app.listen(3000, () => console.log('Server on port 3000'));</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(b)</span>
+        <span class="q-text">What is middleware in Express.js? Explain its functions and types.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Middleware functions</span> have access to the request object (<span class="kw">req</span>), the response object (<span class="kw">res</span>), and the <span class="kw">next</span> middleware function in the application's request-response cycle.</p>
+        <span class="label-teal">Functions of Middleware</span>
+        <ul>
+          <li>Execute any code</li>
+          <li>Modify the request/response objects</li>
+          <li>End the request-response cycle</li>
+          <li>Call the <span class="kw">next()</span> middleware in the stack</li>
+        </ul>
+        <span class="label-teal">Types of Middleware</span>
+        <ol>
+          <li>Application-level middleware (<span class="kw">app.use()</span>)</li>
+          <li>Router-level middleware (<span class="kw">router.use()</span>)</li>
+          <li>Error-handling middleware (4 arguments)</li>
+          <li>Built-in middleware (<span class="kw">express.static</span>, <span class="kw">express.json</span>)</li>
+          <li>Third-party middleware (<span class="kw">body-parser</span>, <span class="kw">cors</span>)</li>
+        </ol>
+        <div class="code-block">// Application-level middleware example
+app.use((req, res, next) => {
+  console.log('Request Time:', Date.now());
+  next(); // Pass control to the next middleware
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(c)</span>
+        <span class="q-text">JWT Authentication in an Express app — explain with example.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">JWT (JSON Web Token)</span> is a compact, URL-safe token used to securely transmit information between parties as a JSON object. It is digitally signed and can be verified.</p>
+        <span class="label-teal">Authentication Flow</span>
+        <ol>
+          <li>User submits credentials (username/password).</li>
+          <li>Server validates and generates a JWT signed with a secret key.</li>
+          <li>Client stores the token and sends it in subsequent request headers.</li>
+          <li>Server verifies the token before serving protected routes.</li>
+        </ol>
+        <div class="code-block">const jwt = require('jsonwebtoken');
+const express = require('express');
+const app = express();
+app.use(express.json());
+ 
+const SECRET_KEY = 'mysecret';
+ 
+// Login route — generates JWT
+app.post('/login', (req, res) => {
+  const user = { id: 1, username: 'testuser' };
+  const token = jwt.sign(user, SECRET_KEY, { expiresIn: '1h' });
+  res.json({ token });
+});
+ 
+// Middleware to verify JWT
+const verifyToken = (req, res, next) => {
+  const token = req.headers['authorization'];
+  jwt.verify(token, SECRET_KEY, (err, data) => {
+    if (err) return res.sendStatus(403); // Forbidden
+    req.user = data;
+    next();
+  });
+};
+ 
+// Protected route
+app.get('/protected', verifyToken, (req, res) => {
+  res.send('Access Granted: Protected Data');
+});</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 2 ══════════════ -->
+<div id="tab-p2" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">BCS-152 · Test-1 Examination 2022–2023</p>
+    <p class="paper-meta">SUBJECT: WEB DESIGNING — II &nbsp;|&nbsp; TYPE: TEST PAPER &nbsp;|&nbsp; YEAR: 2022-23</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Question 1</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(a)</span>
+        <span class="q-text">What is the File System module? Explain with examples.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p>The <span class="kw">fs (File System)</span> module in Node.js provides an API to interact with the computer's file system. It offers both synchronous and asynchronous methods to read, write, update, delete, and rename files.</p>
+        <span class="label-teal">Key Methods</span>
+        <ul>
+          <li><strong>fs.readFile():</strong> Read file contents asynchronously</li>
+          <li><strong>fs.writeFile():</strong> Write/overwrite data to a file</li>
+          <li><strong>fs.appendFile():</strong> Append data to an existing file</li>
+          <li><strong>fs.unlink():</strong> Delete a file</li>
+          <li><strong>fs.readdir():</strong> Read contents of a directory</li>
+          <li><strong>fs.mkdir():</strong> Create a new directory</li>
+        </ul>
+        <div class="code-block">// Reading a file
+const fs = require('fs');
+fs.readFile('example.txt', 'utf8', (err, data) => {
+  if (err) throw err;
+  console.log(data);
+});</div>
+        <div class="code-block">// Writing to a file
+fs.writeFile('output.txt', 'Hello Node.js!', (err) => {
+  if (err) throw err;
+  console.log('File written successfully');
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(b)</span>
+        <span class="q-text">What is NPM? Write the package.json syntax.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">NPM (Node Package Manager)</span> is the default package manager for Node.js. It allows developers to install, share, and manage project dependencies.</p>
+        <span class="label-teal">package.json — Basic Syntax</span>
+        <div class="code-block">{
+  "name": "my-app",
+  "version": "1.0.0",
+  "description": "My first Node.js application",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"No tests specified\" && exit 1"
+  },
+  "author": "Your Name",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql": "^2.18.1"
+  }
+}</div>
+        <span class="label-teal">Common NPM Commands</span>
+        <div class="code-block">npm init          # Create package.json interactively
+npm init -y       # Create with defaults
+npm install express      # Install a package
+npm uninstall express    # Remove a package
+npm start                # Run start script</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(c)</span>
+        <span class="q-text">What is Node.js? Is Node.js a programming language?</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Node.js</span> is <strong>not a programming language</strong>. It is a <span class="kw">JavaScript runtime environment</span> built on Chrome's V8 engine that allows JavaScript to execute on the server side outside of a browser.</p>
+        <span class="label-teal">Key Distinctions</span>
+        <table class="comparison-table">
+          <tr><th>Aspect</th><th>Detail</th></tr>
+          <tr><td>What it is</td><td>A runtime environment (like JVM for Java)</td></tr>
+          <tr><td>Language used</td><td>JavaScript (the programming language)</td></tr>
+          <tr><td>Engine</td><td>Google's V8 JavaScript engine</td></tr>
+          <tr><td>Purpose</td><td>Server-side execution of JavaScript</td></tr>
+        </table>
+        <p>Just as a browser provides an environment for JavaScript to run on the client, Node.js provides an environment for it to run on the server.</p>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Question 2</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(a)</span>
+        <span class="q-text">How to create a web server using the HTTP module?</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p>Node.js's built-in <span class="kw">http</span> module allows creation of a web server without any external dependencies.</p>
+        <div class="code-block">const http = require('http');
+ 
+const server = http.createServer((req, res) => {
+  res.writeHead(200, {'Content-Type': 'text/plain'});
+  res.end('Hello, World! — Node.js Server');
+});
+ 
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});</div>
+        <span class="label-teal">Key Objects & Methods</span>
+        <ul>
+          <li><strong>req.url:</strong> The URL path of the incoming request</li>
+          <li><strong>req.method:</strong> HTTP method (GET, POST, etc.)</li>
+          <li><strong>res.writeHead():</strong> Sets the response status & headers</li>
+          <li><strong>res.end():</strong> Sends the response to the client</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(b)</span>
+        <span class="q-text">Describe any four EventEmitter methods.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p>The <span class="kw">EventEmitter</span> class in Node.js (from the <span class="kw">events</span> module) allows creating and handling custom events asynchronously.</p>
+        <span class="label-teal">Four Key Methods</span>
+        <ol>
+          <li><strong>on(event, listener):</strong> Registers a listener function for a named event.</li>
+          <li><strong>emit(event, [args]):</strong> Triggers a named event, invoking all registered listeners.</li>
+          <li><strong>once(event, listener):</strong> Registers a listener that fires only once, then auto-removes.</li>
+          <li><strong>removeListener(event, listener):</strong> Removes a specific listener from an event.</li>
+        </ol>
+        <div class="code-block">const EventEmitter = require('events');
+const emitter = new EventEmitter();
+ 
+// Register a listener
+emitter.on('greet', (name) => {
+  console.log('Hello,', name);
+});
+ 
+// Fire once only
+emitter.once('connect', () => console.log('Connected!'));
+ 
+emitter.emit('greet', 'Alice'); // → Hello, Alice
+emitter.emit('connect');        // → Connected!
+emitter.emit('connect');        // (nothing — once removed)</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(c)</span>
+        <span class="q-text">What is Express.js? Write its advantages.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Express.js</span> is a fast, unopinionated, and minimalist web framework for Node.js that simplifies server creation, routing, and middleware management.</p>
+        <span class="label-teal">Advantages of Express.js</span>
+        <ol>
+          <li><strong>Simplified Routing:</strong> Define routes using intuitive methods like <span class="kw">app.get()</span>, <span class="kw">app.post()</span>.</li>
+          <li><strong>Middleware Support:</strong> Plug in functions to process requests, responses, and errors.</li>
+          <li><strong>Scalability:</strong> Works seamlessly with REST APIs and microservices.</li>
+          <li><strong>Rich Ecosystem:</strong> Thousands of compatible npm packages like <span class="kw">body-parser</span>, <span class="kw">mongoose</span>.</li>
+          <li><strong>Template Engine Support:</strong> Easily integrates Pug, EJS, Handlebars for dynamic views.</li>
+        </ol>
+        <div class="code-block">const express = require('express');
+const app = express();
+ 
+app.get('/', (req, res) => res.send('Hello from Express!'));
+ 
+app.listen(3000, () => console.log('Express running on port 3000'));</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 3 ══════════════ -->
+<div id="tab-p3" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">BCS-152 · Major Examination 2022–2023</p>
+    <p class="paper-meta">SUBJECT: WEB DESIGNING — II &nbsp;|&nbsp; TYPE: MAJOR EXAM &nbsp;|&nbsp; YEAR: 2022-23</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Question 1 — Attempt any four</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(a)</span>
+        <span class="q-text">What is a callback function in Node.js? Explain with a suitable example.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p>A <span class="kw">callback function</span> is a function passed as an argument to another function, executed once that function completes its task — particularly asynchronous operations like file I/O, network requests, or database queries.</p>
+        <span class="label-teal">Why Callbacks in Node.js?</span>
+        <p>Since Node.js is non-blocking, it does not pause execution to wait for an operation to complete. Instead, it registers a callback and moves on. When the operation finishes, the callback is invoked with the result.</p>
+        <div class="code-block">const fs = require('fs');
+ 
+// readFile is non-blocking — Node continues executing
+fs.readFile('data.txt', 'utf8', (err, data) => {
+  // This callback runs only AFTER the file is read
+  if (err) return console.log('Error:', err);
+  console.log('File content:', data);
+});
+ 
+console.log('This executes BEFORE file reading completes');</div>
+        <span class="label-teal">Benefits of Callbacks</span>
+        <ul>
+          <li>Prevents blocking the execution thread</li>
+          <li>Enables efficient resource utilization on the server</li>
+          <li>Supports event-driven, real-time application architecture</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(b)</span>
+        <span class="q-text">Explain five modules of Node.js along with their functionalities.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">1. fs — File System</span>
+        <p>Handles file operations: reading, writing, deleting files and directories.</p>
+        <div class="code-block">const fs = require('fs');
+fs.readFile('file.txt', 'utf8', (err, data) => { console.log(data); });</div>
+        <span class="label-teal">2. http — HTTP Server</span>
+        <p>Creates web servers and handles HTTP requests and responses.</p>
+        <div class="code-block">const http = require('http');
+http.createServer((req, res) => { res.end('Hello'); }).listen(3000);</div>
+        <span class="label-teal">3. url — URL Parser</span>
+        <p>Parses URL strings into readable components (hostname, path, query params).</p>
+        <div class="code-block">const url = require('url');
+let parsed = url.parse('http://example.com?name=Node', true);</div>
+        <span class="label-teal">4. events — Event Emitter</span>
+        <p>Implements event-driven programming; create and listen to custom events.</p>
+        <div class="code-block">const EventEmitter = require('events');
+const e = new EventEmitter();
+e.on('data', () => console.log('Data received!'));</div>
+        <span class="label-teal">5. path — File Path Utilities</span>
+        <p>Provides utilities for working with file and directory paths across OS platforms.</p>
+        <div class="code-block">const path = require('path');
+console.log(path.extname('index.html')); // .html
+console.log(path.join('/home', 'user', 'docs')); // /home/user/docs</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(c)</span>
+        <span class="q-text">What is Node.js? Explain the benefits of using Node.js.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Node.js</span> is an open-source, cross-platform JavaScript runtime built on Google Chrome's V8 engine. It allows JavaScript — traditionally a browser language — to run server-side, enabling full-stack development with a single language.</p>
+        <span class="label-teal">Benefits of Node.js</span>
+        <ol>
+          <li><strong>Non-blocking I/O:</strong> Asynchronous model is efficient for data-intensive applications.</li>
+          <li><strong>Single Language Stack:</strong> Use JavaScript for both frontend and backend, reducing context switching.</li>
+          <li><strong>Large npm Ecosystem:</strong> Access to 2M+ reusable open-source packages.</li>
+          <li><strong>Real-time Capabilities:</strong> Ideal for chat apps, live updates, gaming via WebSockets.</li>
+          <li><strong>Scalable:</strong> Event-driven architecture handles thousands of concurrent connections efficiently.</li>
+        </ol>
+        <div class="margin-note"><span class="pencil">✏️</span><span>Companies using Node.js: Netflix, LinkedIn, PayPal, Uber, NASA — all chose it for its performance and scalability.</span></div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(d)</span>
+        <span class="q-text">What is package.json? Explain its attributes. Write npm install/uninstall commands.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">package.json</span> is the metadata/configuration file for a Node.js project. It describes the project and manages its dependencies, scripts, and version information.</p>
+        <span class="label-teal">Key Attributes</span>
+        <ul>
+          <li><strong>name:</strong> Package/project name (lowercase, no spaces)</li>
+          <li><strong>version:</strong> Current version (semantic versioning: MAJOR.MINOR.PATCH)</li>
+          <li><strong>description:</strong> Brief description of the project</li>
+          <li><strong>main:</strong> Entry point file (e.g., <span class="kw">index.js</span>)</li>
+          <li><strong>scripts:</strong> Shortcut commands (<span class="kw">start</span>, <span class="kw">test</span>, <span class="kw">build</span>)</li>
+          <li><strong>dependencies:</strong> Packages required in production</li>
+          <li><strong>devDependencies:</strong> Packages needed only in development</li>
+        </ul>
+        <div class="code-block">{
+  "name": "my-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "express": "^4.18.2" }
+}</div>
+        <div class="code-block">npm install express        # Install & add to dependencies
+npm uninstall express     # Remove package
+npm install -D nodemon    # Install as devDependency</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(e)</span>
+        <span class="q-text">Steps to create a nano instance of Amazon EC2.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Step-by-Step Guide</span>
+        <ol>
+          <li><strong>Login</strong> to the AWS Management Console at <span class="kw">console.aws.amazon.com</span>.</li>
+          <li><strong>Navigate</strong> to EC2 Dashboard → Click "Launch Instance".</li>
+          <li><strong>Choose AMI:</strong> Select Amazon Linux 2 or Ubuntu Server.</li>
+          <li><strong>Select Instance Type:</strong> Choose <span class="kw">t2.nano</span> (low-cost, burstable).</li>
+          <li><strong>Configure Instance:</strong> Set network, subnet, IAM role if needed.</li>
+          <li><strong>Add Storage:</strong> Default 8GB gp2 root volume.</li>
+          <li><strong>Configure Security Group:</strong> Allow SSH (port 22), HTTP (port 80).</li>
+          <li><strong>Create Key Pair:</strong> Download the <span class="kw">.pem</span> file for SSH access.</li>
+          <li><strong>Launch</strong> the instance and connect:</li>
+        </ol>
+        <div class="code-block">ssh -i key.pem ec2-user@your-public-ip</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(f)</span>
+        <span class="q-text">SQL query: List employees with salary greater than Rs. 10,000.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">-- Basic query
+SELECT * FROM Emp WHERE salary > 10000;
+ 
+-- With specific columns
+SELECT emp_name, salary, dept FROM Emp WHERE salary > 10000;
+ 
+-- Ordered by salary descending
+SELECT emp_name, salary FROM Emp
+WHERE salary > 10000
+ORDER BY salary DESC;</div>
+        <div class="margin-note"><span class="pencil">✏️</span><span>Table assumed: <span class="kw">Emp(emp_id, emp_name, salary, dept)</span>. Adjust column names to match your schema.</span></div>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Question 2 — Attempt any three</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(a)</span>
+        <span class="q-text">Write a script to create an HTTP web server using Node.js.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">const http = require('http');
+ 
+const server = http.createServer((req, res) => {
+  // Handle different routes
+  if (req.url === '/') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Welcome to the Home Page!');
+  } else if (req.url === '/about') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('About Us Page');
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('404 — Page Not Found');
+  }
+});
+ 
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(b)</span>
+        <span class="q-text">Create a Node.js web app to generate an employee salary receipt from MySQL.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">const express = require('express');
+const mysql = require('mysql');
+const app = express();
+ 
+// Database connection
+const conn = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'company'
+});
+ 
+conn.connect(err => {
+  if (err) throw err;
+  console.log('Connected to MySQL');
+});
+ 
+// Route: Generate salary receipt by employee ID
+app.get('/salary/:id', (req, res) => {
+  const sql = `SELECT * FROM employees WHERE emp_id = ?`;
+  conn.query(sql, [req.params.id], (err, result) => {
+    if (err) throw err;
+    if (result.length === 0) {
+      return res.send('Employee not found');
+    }
+    const emp = result[0];
+    res.send(`
+      Salary Receipt
+      Employee: ${emp.name}
+      ID: ${emp.emp_id}
+      Salary: Rs. ${emp.salary}
+    `);
+  });
+});
+ 
+app.listen(3000, () => console.log('App running on http://localhost:3000'));</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(c)</span>
+        <span class="q-text">Differences between Express.js and Node.js.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <table class="comparison-table">
+          <tr><th>Feature</th><th>Node.js</th><th>Express.js</th></tr>
+          <tr><td>Type</td><td>Runtime environment</td><td>Framework built on Node.js</td></tr>
+          <tr><td>Level</td><td>Low-level (raw)</td><td>High-level abstraction</td></tr>
+          <tr><td>Routing</td><td>Manual (if-else chains)</td><td>Built-in routing system</td></tr>
+          <tr><td>Middleware</td><td>Not built-in</td><td>Full middleware support</td></tr>
+          <tr><td>Code Volume</td><td>More boilerplate</td><td>Reduces boilerplate significantly</td></tr>
+          <tr><td>Static Files</td><td>Must handle manually</td><td>express.static() built-in</td></tr>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(d)</span>
+        <span class="q-text">What are static resources in Node.js? Write a script to serve them.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Static resources</span> are files served as-is without server-side processing — HTML pages, CSS stylesheets, JavaScript files, images, fonts, and documents.</p>
+        <div class="code-block">const express = require('express');
+const app = express();
+ 
+// Serve all files from the 'public' directory
+app.use(express.static('public'));
+ 
+// Optional: Virtual path prefix
+app.use('/assets', express.static('public'));
+ 
+app.listen(3000, () => {
+  console.log('Static file server running on port 3000');
+});
+ 
+// Folder structure:
+// public/
+//   index.html
+//   style.css
+//   script.js
+//   images/logo.png</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 4 ══════════════ -->
+<div id="tab-p4" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">BCS-152 · Major Examination 2023–2024</p>
+    <p class="paper-meta">SUBJECT: WEB DESIGNING — II &nbsp;|&nbsp; TYPE: MAJOR EXAM &nbsp;|&nbsp; YEAR: 2023-24</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Question 1 — Attempt any four</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(a)</span>
+        <span class="q-text">Discuss the history and evolution of Node.js and its impact on web development.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">History & Key Milestones</span>
+        <ul>
+          <li><strong>2009:</strong> Ryan Dahl created Node.js, introducing an event-driven, non-blocking I/O model built on V8.</li>
+          <li><strong>2010:</strong> NPM (Node Package Manager) introduced — revolutionized code sharing.</li>
+          <li><strong>2011:</strong> LinkedIn, Walmart adopted Node.js for high-traffic production use.</li>
+          <li><strong>2014:</strong> The Node.js Foundation established for open-source governance.</li>
+          <li><strong>2015:</strong> io.js merged back into Node.js, accelerating development velocity.</li>
+          <li><strong>2017:</strong> Async/Await introduced, simplifying asynchronous code.</li>
+          <li><strong>2020–Present:</strong> Continued improvements in performance, security, and ES module support.</li>
+        </ul>
+        <span class="label-teal">Impact on Web Development</span>
+        <ul>
+          <li><strong>Real-time Applications:</strong> Enabled chat apps, gaming, and live streaming at scale.</li>
+          <li><strong>Microservices Architecture:</strong> Node's lightweight nature suits small, focused services.</li>
+          <li><strong>Full-Stack JavaScript:</strong> One language for frontend and backend — simplified hiring and development.</li>
+          <li><strong>Ecosystem Growth:</strong> npm now hosts 2M+ packages, the largest open-source registry.</li>
+        </ul>
+        <div class="margin-note"><span class="pencil">✏️</span><span>Netflix reduced startup time by 70% after switching to Node.js. PayPal handled 2× more requests per second vs. their Java app.</span></div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(b)</span>
+        <span class="q-text">Explain creating a basic web server in Node.js using the HTTP module.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">const http = require('http');
+ 
+const server = http.createServer((req, res) => {
+  res.writeHead(200, {'Content-Type': 'text/plain'});
+  res.end('Hello from Node.js server!');
+});
+ 
+server.listen(3000, () => {
+  console.log('Server running at http://localhost:3000/');
+});</div>
+        <span class="label-teal">How It Works</span>
+        <ol>
+          <li><span class="kw">http.createServer()</span> creates a server with a request handler callback.</li>
+          <li>Every incoming client request triggers the callback with <span class="kw">req</span> and <span class="kw">res</span> objects.</li>
+          <li><span class="kw">res.writeHead()</span> sets the HTTP status code and response headers.</li>
+          <li><span class="kw">res.end()</span> sends the response body and signals completion.</li>
+          <li><span class="kw">server.listen(3000)</span> binds the server to port 3000.</li>
+        </ol>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(c)</span>
+        <span class="q-text">What is database connectivity in Node.js? Discuss approaches and advantages.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Database connectivity</span> allows a Node.js application to interact with a database — storing, retrieving, updating, and deleting data to power dynamic applications.</p>
+        <span class="label-teal">Approach 1: Relational Databases (MySQL/PostgreSQL)</span>
+        <div class="code-block">const mysql = require('mysql');
+const db = mysql.createConnection({
+  host: 'localhost', user: 'root',
+  password: '', database: 'test'
+});
+db.connect(err => {
+  if (err) throw err;
+  console.log('MySQL connected!');
+});</div>
+        <span class="label-teal">Approach 2: NoSQL Databases (MongoDB)</span>
+        <div class="code-block">const mongoose = require('mongoose');
+mongoose.connect('mongodb://localhost:27017/mydb', {
+  useNewUrlParser: true
+}).then(() => console.log('MongoDB connected'));</div>
+        <span class="label-teal">Advantages</span>
+        <ul>
+          <li><strong>Persistent Storage:</strong> Data survives server restarts.</li>
+          <li><strong>Dynamic Content:</strong> Powers e-commerce, social media, real-time apps.</li>
+          <li><strong>CRUD Operations:</strong> Full Create, Read, Update, Delete capability.</li>
+          <li><strong>Scalability:</strong> Can switch from SQL to NoSQL based on needs.</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(d)</span>
+        <span class="q-text">Compare Nginx and Apache — performance, configuration, use cases.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <table class="comparison-table">
+          <tr><th>Feature</th><th>Nginx</th><th>Apache</th></tr>
+          <tr><td>Architecture</td><td>Event-driven, asynchronous</td><td>Process/thread-based</td></tr>
+          <tr><td>Concurrency</td><td>Excellent (10K+ connections)</td><td>Good (limited by threads)</td></tr>
+          <tr><td>Memory Usage</td><td>Low, predictable</td><td>Higher under load</td></tr>
+          <tr><td>Static Content</td><td>Very fast</td><td>Slower comparatively</td></tr>
+          <tr><td>Dynamic Content</td><td>Needs FastCGI/PHP-FPM</td><td>Built-in module support</td></tr>
+          <tr><td>Configuration</td><td>Centralized config files</td><td>.htaccess (per-directory)</td></tr>
+          <tr><td>Best For</td><td>High-traffic, static sites, reverse proxy</td><td>Shared hosting, flexible configs</td></tr>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(f)</span>
+        <span class="q-text">What is Express.js? Discuss its features and advantages over traditional Node.js HTTP servers.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Express.js</span> is a fast, minimal, and flexible Node.js web application framework that abstracts away much of the repetitive work in building web servers.</p>
+        <span class="label-teal">Features</span>
+        <ul>
+          <li>Simplified routing using HTTP methods</li>
+          <li>Built-in middleware pipeline</li>
+          <li>Template engine support (EJS, Pug, Handlebars)</li>
+          <li>Static file serving with <span class="kw">express.static()</span></li>
+          <li>Easy integration with any database</li>
+        </ul>
+        <table class="comparison-table">
+          <tr><th>Feature</th><th>Express.js</th><th>Raw HTTP Module</th></tr>
+          <tr><td>Routing</td><td>Built-in, clean API</td><td>Manual if-else chains</td></tr>
+          <tr><td>Middleware</td><td>Full pipeline support</td><td>Not supported natively</td></tr>
+          <tr><td>Development Speed</td><td>Fast — minimal boilerplate</td><td>Slow — verbose code</td></tr>
+          <tr><td>Community</td><td>Massive npm ecosystem</td><td>Limited</td></tr>
+        </table>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Question 4 — Attempt any three</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q4(a)</span>
+        <span class="q-text">Steps to install/set up MySQL — databases, tables, queries.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">-- Step 1: Login to MySQL
+mysql -u root -p
+ 
+-- Step 2: Create a database
+CREATE DATABASE company;
+USE company;
+ 
+-- Step 3: Create a table
+CREATE TABLE employee (
+  id     INT AUTO_INCREMENT PRIMARY KEY,
+  name   VARCHAR(50) NOT NULL,
+  salary INT,
+  dept   VARCHAR(30)
+);
+ 
+-- Step 4: Insert records
+INSERT INTO employee (name, salary, dept)
+VALUES ('Alice', 55000, 'Engineering'),
+       ('Bob', 42000, 'Marketing');
+ 
+-- Step 5: Query records
+SELECT * FROM employee WHERE salary > 40000
+ORDER BY salary DESC;</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q4(b)</span>
+        <span class="q-text">Connect Node.js to MySQL and perform an INSERT query.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">const mysql = require('mysql');
+ 
+const db = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'company'
+});
+ 
+db.connect(err => {
+  if (err) throw err;
+  console.log('Connected to MySQL!');
+ 
+  // INSERT query using parameterized input (safe from SQL injection)
+  const sql = "INSERT INTO employee (name, salary) VALUES (?, ?)";
+  db.query(sql, ['Alice', 50000], (err, result) => {
+    if (err) throw err;
+    console.log('Record inserted! ID:', result.insertId);
+    db.end(); // Close connection when done
+  });
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q4(d)</span>
+        <span class="q-text">Primary AWS services for hosting web apps — scalability and reliability.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <table class="comparison-table">
+          <tr><th>Service</th><th>Purpose</th><th>Benefit</th></tr>
+          <tr><td>EC2</td><td>Virtual servers</td><td>Full control over OS and runtime</td></tr>
+          <tr><td>S3</td><td>Object/static file storage</td><td>Infinitely scalable, 99.99% durability</td></tr>
+          <tr><td>RDS</td><td>Managed relational DB</td><td>Auto-backups, multi-AZ failover</td></tr>
+          <tr><td>ELB</td><td>Load balancing</td><td>Distributes traffic, eliminates single points of failure</td></tr>
+          <tr><td>Auto Scaling</td><td>Dynamic instance scaling</td><td>Handles traffic spikes automatically</td></tr>
+          <tr><td>CloudFront</td><td>CDN</td><td>Edge caching for global low-latency delivery</td></tr>
+          <tr><td>Route 53</td><td>DNS management</td><td>99.99% SLA, health-checked routing</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 5 ══════════════ -->
+<div id="tab-p5" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">BCS-152 · Minor Examination 2023–2024 (Set A)</p>
+    <p class="paper-meta">SUBJECT: WEB DESIGNING — II &nbsp;|&nbsp; TYPE: MINOR EXAM &nbsp;|&nbsp; YEAR: 2023-24</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Question 1</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(a)</span>
+        <span class="q-text">Advantages and disadvantages of Node.js vs. traditional server-side technologies.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Advantages of Node.js</span>
+        <ol>
+          <li><strong>Non-blocking I/O:</strong> Asynchronous event-driven architecture handles thousands of simultaneous connections efficiently.</li>
+          <li><strong>Single Language:</strong> JavaScript for both frontend and backend simplifies full-stack development and team hiring.</li>
+          <li><strong>Fast Execution:</strong> V8 engine compiles JS directly to machine code for lightning-fast performance.</li>
+          <li><strong>npm Ecosystem:</strong> 2M+ reusable packages available for rapid feature development.</li>
+          <li><strong>Real-time Support:</strong> Ideal for chat, notifications, live dashboards via event-based architecture.</li>
+        </ol>
+        <span class="label-teal">Disadvantages of Node.js</span>
+        <ol>
+          <li><strong>Callback Hell:</strong> Deeply nested callbacks make code hard to read and maintain (mitigated by Promises/async-await).</li>
+          <li><strong>CPU-Intensive Tasks:</strong> Single-threaded model struggles with heavy computation (image processing, ML).</li>
+          <li><strong>Immature Libraries:</strong> Some npm packages are poorly maintained or lack documentation.</li>
+          <li><strong>Less Enterprise-Proven:</strong> Compared to Java/.NET in large-scale enterprise environments.</li>
+        </ol>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(b)</span>
+        <span class="q-text">Steps to initialize a Node.js project with npm.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">mkdir myproject && cd myproject   # Create & enter project folder
+npm init                          # Interactive setup (asks questions)
+# OR
+npm init -y                       # Accept all defaults instantly</div>
+        <div class="code-block">touch index.js                    # Create main entry file
+npm install express               # Install first dependency
+node index.js                     # Run the application</div>
+        <div class="margin-note"><span class="pencil">✏️</span><span><span class="kw">npm init -y</span> creates a default <span class="kw">package.json</span> in seconds. Perfect for quick projects. Always add <span class="kw">node_modules/</span> to your <span class="kw">.gitignore</span>!</span></div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(c)</span>
+        <span class="q-text">How to use a built-in Node.js module — with code snippets.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p>Built-in modules are included with Node.js installation — no npm install required. Use <span class="kw">require()</span> to load them.</p>
+        <span class="label-teal">Example 1: os Module</span>
+        <div class="code-block">const os = require('os');
+console.log('Platform:', os.platform());   // linux / win32 / darwin
+console.log('Architecture:', os.arch());   // x64 / arm
+console.log('Total RAM:', os.totalmem()); // in bytes
+console.log('Free RAM:', os.freemem());</div>
+        <span class="label-teal">Example 2: path Module</span>
+        <div class="code-block">const path = require('path');
+const filePath = '/home/user/docs/report.pdf';
+console.log('Base:', path.basename(filePath)); // report.pdf
+console.log('Extension:', path.extname(filePath)); // .pdf
+console.log('Directory:', path.dirname(filePath)); // /home/user/docs
+console.log('Joined:', path.join('home', 'user', 'file.txt'));</div>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Question 2</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(a)</span>
+        <span class="q-text">Steps to set up a basic Node.js web server — with complete code.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block"># 1. Create project folder
+mkdir server-app && cd server-app
+touch server.js</div>
+        <div class="code-block">// 2. Write server.js
+const http = require('http');
+ 
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello from Node.js Server!');
+});
+ 
+server.listen(3000, () => {
+  console.log('Server is running at http://localhost:3000/');
+});</div>
+        <div class="code-block"># 3. Run the server
+node server.js</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(b)</span>
+        <span class="q-text">Write a Node.js program using EventEmitter for a custom 'greet' event.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">const EventEmitter = require('events');
+ 
+// Create an instance of EventEmitter
+const emitter = new EventEmitter();
+ 
+// Register a listener for the 'greet' event
+emitter.on('greet', (name) => {
+  console.log(`Hello, ${name}! Welcome to Node.js Events!`);
+});
+ 
+// Register a one-time listener
+emitter.once('connect', () => {
+  console.log('Server connection established (only fires once)');
+});
+ 
+// Emit events
+emitter.emit('greet', 'Alice');
+emitter.emit('greet', 'Bob');
+emitter.emit('connect'); // Fires
+emitter.emit('connect'); // Does NOT fire again</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(c)</span>
+        <span class="q-text">Write a Node.js program to create/write to a text file.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">const fs = require('fs');
+ 
+// Create and write a new file (overwrites if exists)
+fs.writeFile('example.txt', 'Hello, this is a Node.js file!', (err) => {
+  if (err) throw err;
+  console.log('File created and written successfully!');
+ 
+  // Append more content
+  fs.appendFile('example.txt', '\nLine 2 appended!', (err) => {
+    if (err) throw err;
+    console.log('Content appended!');
+ 
+    // Read and verify
+    fs.readFile('example.txt', 'utf8', (err, data) => {
+      if (err) throw err;
+      console.log('File contents:\n', data);
+    });
+  });
+});</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 6 ══════════════ -->
+<div id="tab-p6" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">BCS-152 · Minor Examination 2023–2024 (Set B)</p>
+    <p class="paper-meta">SUBJECT: WEB DESIGNING — II &nbsp;|&nbsp; TYPE: MINOR EXAM (DB + DEPLOYMENT) &nbsp;|&nbsp; YEAR: 2023-24</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Question 1</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(a)</span>
+        <span class="q-text">Explain MySQL database structure — tables, keys, relationships — and SQL interaction.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">MySQL Database Structure</span>
+        <ul>
+          <li><strong>Database:</strong> A container holding related tables and other objects.</li>
+          <li><strong>Tables:</strong> Organized into rows (records) and columns (fields).</li>
+          <li><strong>Fields/Columns:</strong> Attributes of the data (<span class="kw">name</span>, <span class="kw">age</span>, <span class="kw">salary</span>).</li>
+          <li><strong>Rows/Records:</strong> Individual data entries in a table.</li>
+        </ul>
+        <span class="label-teal">Types of Keys</span>
+        <ul>
+          <li><strong>Primary Key:</strong> Uniquely identifies each row. Cannot be NULL.</li>
+          <li><strong>Foreign Key:</strong> References the primary key of another table — establishes relationships.</li>
+          <li><strong>Composite Key:</strong> Two or more columns combined as a unique identifier.</li>
+          <li><strong>Unique Key:</strong> Ensures column values are unique (allows one NULL).</li>
+        </ul>
+        <span class="label-teal">Relationship Types</span>
+        <ul>
+          <li><strong>One-to-One:</strong> One row in Table A maps to one row in Table B.</li>
+          <li><strong>One-to-Many:</strong> One row in Table A maps to many rows in Table B (most common).</li>
+          <li><strong>Many-to-Many:</strong> Requires a junction/bridge table to link both tables.</li>
+        </ul>
+        <div class="code-block">-- Creating tables with relationships
+CREATE TABLE Departments (dept_id INT PRIMARY KEY, dept_name VARCHAR(50));
+ 
+CREATE TABLE Employees (
+  emp_id   INT PRIMARY KEY,
+  name     VARCHAR(50),
+  dept_id  INT,
+  FOREIGN KEY (dept_id) REFERENCES Departments(dept_id)
+);
+ 
+SELECT * FROM Employees;
+SELECT e.name, d.dept_name FROM Employees e
+JOIN Departments d ON e.dept_id = d.dept_id;</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1(b)</span>
+        <span class="q-text">Steps for Node.js database connectivity — CRUD operations.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">npm install mysql   # Step 1: Install the mysql package</div>
+        <div class="code-block">// Step 2: Create database connection
+const mysql = require('mysql');
+const db = mysql.createConnection({
+  host: 'localhost', user: 'root',
+  password: '', database: 'testdb'
+});
+db.connect(err => {
+  if (err) throw err;
+  console.log('Connected to MySQL!');
+});</div>
+        <div class="code-block">// CREATE — Insert a record
+db.query("INSERT INTO users (name, email) VALUES ('John', 'john@ex.com')",
+  (err, result) => { if(err) throw err; console.log('Inserted:', result.insertId); });
+ 
+// READ — Fetch records
+db.query("SELECT * FROM users", (err, result) => { console.log(result); });
+ 
+// UPDATE — Modify a record
+db.query("UPDATE users SET name='Johnny' WHERE id=1", (err) => { ... });
+ 
+// DELETE — Remove a record
+db.query("DELETE FROM users WHERE id=1", (err) => { ... });</div>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Question 2</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(a)</span>
+        <span class="q-text">What is Nginx? Explain its role as a web server and reverse proxy.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Nginx</span> (pronounced "engine-x") is a high-performance, open-source web server also used as a reverse proxy, load balancer, and HTTP cache.</p>
+        <span class="label-teal">Role 1: Web Server</span>
+        <p>Serves static content (HTML, CSS, JS, images) directly and efficiently. Its event-driven architecture handles 10,000+ concurrent connections with minimal memory.</p>
+        <span class="label-teal">Role 2: Reverse Proxy</span>
+        <p>Sits between the client and backend (e.g., Node.js app) — forwards requests, handles SSL termination, load balancing, and caching.</p>
+        <div class="code-block"># Nginx config — reverse proxy to Node.js on port 3000
+server {
+    listen 80;
+    server_name example.com;
+ 
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(b)</span>
+        <span class="q-text">EC2 pricing models and cost optimization strategies.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Pricing Models</span>
+        <table class="comparison-table">
+          <tr><th>Model</th><th>Description</th><th>Best For</th></tr>
+          <tr><td>On-Demand</td><td>Pay-per-second, no commitment</td><td>Short-term, unpredictable workloads</td></tr>
+          <tr><td>Reserved</td><td>1 or 3 year commitment, 30-60% discount</td><td>Steady, predictable workloads</td></tr>
+          <tr><td>Spot Instances</td><td>Up to 90% cheaper, can be interrupted</td><td>Batch jobs, fault-tolerant workloads</td></tr>
+          <tr><td>Savings Plans</td><td>Flexible long-term usage commitment</td><td>Mixed instance usage patterns</td></tr>
+        </table>
+        <span class="label-teal">Cost Optimization Strategies</span>
+        <ul>
+          <li>Use <span class="kw">Auto Scaling</span> to shut down idle instances automatically.</li>
+          <li>Right-size instances — don't run t2.xlarge for a blog.</li>
+          <li>Use <span class="kw">Reserved Instances</span> for production databases and long-running services.</li>
+          <li>Use <span class="kw">Spot Instances</span> for data processing and CI/CD pipelines.</li>
+          <li>Set <span class="kw">CloudWatch</span> billing alerts to catch cost overruns early.</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2(c)</span>
+        <span class="q-text">Steps to deploy a Node.js app on AWS EC2 with Nginx reverse proxy.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block"># 1. Connect to EC2 via SSH
+ssh -i key.pem ubuntu@your-ec2-public-ip
+ 
+# 2. Update system and install Node.js
+sudo apt update && sudo apt upgrade -y
+sudo apt install nodejs npm -y
+node -v && npm -v   # Verify installation
+ 
+# 3. Clone your app and install dependencies
+git clone https://github.com/your-repo.git
+cd your-repo && npm install
+ 
+# 4. Run app (use PM2 for production)
+sudo npm install -g pm2
+pm2 start index.js --name "myapp"
+pm2 startup && pm2 save
+ 
+# 5. Install and configure Nginx
+sudo apt install nginx -y
+sudo nano /etc/nginx/sites-available/default</div>
+        <div class="code-block"># Nginx config (paste inside server block)
+location / {
+    proxy_pass http://localhost:3000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection 'upgrade';
+    proxy_set_header Host $host;
+}
+ 
+# 6. Restart Nginx
+sudo systemctl restart nginx</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ PAPER 7 ══════════════ -->
+<div id="tab-p7" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">Web Designing — II · Practical/Applied Questions</p>
+    <p class="paper-meta">SUBJECT: BCS-152 WEB D-2 &nbsp;|&nbsp; TYPE: APPLIED PROGRAMMING &nbsp;|&nbsp; FOCUS: DB + AWS + NGINX</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Database-Driven Applications</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q1</span>
+        <span class="q-text">How is a Node.js application connected to a database? Explain with steps and code.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Step-by-Step Connection Process</span>
+        <ol>
+          <li>Choose your database (MySQL for relational, MongoDB for NoSQL).</li>
+          <li>Install the npm driver package.</li>
+          <li>Create a connection object with host, user, password, database name.</li>
+          <li>Connect and handle connection errors.</li>
+          <li>Execute queries using the connection object.</li>
+          <li>Close the connection when done (or use a connection pool).</li>
+        </ol>
+        <div class="code-block">npm install mysql   # Install MySQL driver</div>
+        <div class="code-block">const mysql = require('mysql');
+ 
+// Create connection
+const db = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '',
+  database: 'bank'
+});
+ 
+// Establish connection
+db.connect((err) => {
+  if (err) throw err;
+  console.log('Connected to the database!');
+ 
+  // Run a query
+  db.query('SELECT * FROM Customer', (err, result) => {
+    if (err) throw err;
+    console.log(result);
+  });
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q2</span>
+        <span class="q-text">Write a Node.js script — accept customer name, print their transaction details in tabular format.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="margin-note"><span class="pencil">✏️</span><span>Tables: <span class="kw">Customer(cust_no, name, address, city)</span> · <span class="kw">Account(acc_no, acc_type, balance)</span> · <span class="kw">Cust_Acc(cust_no, acc_no, w_amt, w_date)</span></span></div>
+        <div class="code-block">const mysql = require('mysql');
+const readline = require('readline');
+ 
+const db = mysql.createConnection({
+  host: 'localhost', user: 'root',
+  password: '', database: 'bank'
+});
+ 
+db.connect(err => {
+  if (err) throw err;
+  console.log('Database connected!');
+});
+ 
+const rl = readline.createInterface({
+  input: process.stdin, output: process.stdout
+});
+ 
+rl.question('Enter customer name: ', (custName) => {
+  const query = `
+    SELECT c.name, a.acc_no, a.acc_type, ca.w_amt, ca.w_date
+    FROM Customer c
+    JOIN Cust_Acc ca ON c.cust_no = ca.cust_no
+    JOIN Account a   ON ca.acc_no = a.acc_no
+    WHERE c.name = ?
+  `;
+ 
+  db.query(query, [custName], (err, results) => {
+    if (err) throw err;
+    if (results.length === 0) {
+      console.log('No transactions found for:', custName);
+    } else {
+      console.table(results); // Prints results in tabular format
+    }
+    rl.close();
+    db.end();
+  });
+});</div>
+      </div>
+    </div>
+ 
+    <hr class="sub-divider">
+    <h2 class="section-heading"><span class="para">§</span> Configuration & Deployment</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q3(a)</span>
+        <span class="q-text">What is the config file of a Node.js application?</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p>A <span class="kw">config file</span> stores environment-specific settings — database credentials, API keys, port numbers — separate from application code. This follows the <span class="kw">12-Factor App</span> principle of separating config from code.</p>
+        <span class="label-teal">Common Formats</span>
+        <ul>
+          <li><strong>.env file</strong> — most common, used with the <span class="kw">dotenv</span> package</li>
+          <li><strong>config.json</strong> — JSON-formatted configuration</li>
+          <li><strong>config.js</strong> — JavaScript module exporting config object</li>
+        </ul>
+        <div class="code-block"># .env file
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=secret
+JWT_SECRET=myJWTsecretKey</div>
+        <div class="code-block">// Using dotenv in app
+require('dotenv').config();
+ 
+const port = process.env.PORT || 3000;
+const dbHost = process.env.DB_HOST;
+ 
+console.log('Running on port:', port);</div>
+        <div class="margin-note"><span class="pencil">✏️</span><span>Always add <span class="kw">.env</span> to <span class="kw">.gitignore</span> — never commit secrets to version control!</span></div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q4</span>
+        <span class="q-text">Types of EC2 instances — explain at least four with characteristics.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <table class="comparison-table">
+          <tr><th>Instance Family</th><th>Type</th><th>Characteristics</th><th>Use Case</th></tr>
+          <tr><td>t2/t3</td><td>General Purpose</td><td>Burstable CPU, low cost, baseline + burst credits</td><td>Web apps, dev environments, small DBs</td></tr>
+          <tr><td>m5/m6g</td><td>Balanced</td><td>Balanced CPU-to-memory ratio, consistent performance</td><td>Web servers, app servers, databases</td></tr>
+          <tr><td>c5/c6g</td><td>Compute-Optimized</td><td>High CPU performance, lowest price-per-compute</td><td>Batch processing, high-performance computing</td></tr>
+          <tr><td>r5/r6g</td><td>Memory-Optimized</td><td>Large RAM (up to 768GB), high memory bandwidth</td><td>In-memory DBs, Redis, data analytics</td></tr>
+          <tr><td>p3/g4</td><td>GPU Instances</td><td>NVIDIA GPUs, CUDA support, high parallel compute</td><td>Machine learning, video rendering, gaming</td></tr>
+          <tr><td>i3/d2</td><td>Storage-Optimized</td><td>High local NVMe SSD I/O throughput</td><td>NoSQL DBs, data warehousing</td></tr>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">Q5</span>
+        <span class="q-text">What is the Nginx web server? Explain the types of logs maintained by Nginx.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <p><span class="kw">Nginx</span> is a high-performance HTTP server and reverse proxy known for handling massive concurrent connections using an event-driven, non-blocking architecture. It is used by ~34% of all websites globally.</p>
+        <span class="label-teal">Key Roles</span>
+        <ul>
+          <li>Serving static content (HTML, CSS, images)</li>
+          <li>Load balancing across backend servers</li>
+          <li>SSL/TLS termination</li>
+          <li>HTTP caching and compression</li>
+        </ul>
+        <span class="label-teal">Types of Nginx Logs</span>
+        <p><strong>1. Access Log</strong> — Records every incoming HTTP request.</p>
+        <div class="code-block"># Location: /var/log/nginx/access.log
+# Format: IP - user [date] "METHOD /path HTTP/version" status bytes "referrer" "agent"
+192.168.1.1 - - [24/Apr/2026:10:00:00 +0530] "GET /index.html HTTP/1.1" 200 1234</div>
+        <p><strong>2. Error Log</strong> — Records server errors, warnings, and critical issues.</p>
+        <div class="code-block"># Location: /var/log/nginx/error.log
+# Severity levels: debug, info, notice, warn, error, crit, alert, emerg
+2026/04/24 10:05:30 [error] 1234#0: connect() failed (111: Connection refused)</div>
+        <span class="label-teal">Configuring Log Levels</span>
+        <div class="code-block"># In nginx.conf
+error_log /var/log/nginx/error.log warn;   # Only warn and above
+access_log /var/log/nginx/access.log combined;</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════ MAJOR SOLUTIONS ══════════════ -->
+<div id="tab-major" class="tab-panel">
+  <div class="paper-card">
+    <p class="paper-title">Major Examination — Comprehensive Solutions</p>
+    <p class="paper-meta">SUBJECT: BCS-152 WEB DESIGNING — II &nbsp;|&nbsp; TYPE: DETAILED REFERENCE NOTES &nbsp;|&nbsp; ALL YEARS</p>
+ 
+    <h2 class="section-heading"><span class="para">§</span> Authentication & Advanced Express</h2>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">A1</span>
+        <span class="q-text">Routing and HTTP Cookies in Express.js — complete explanation.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Routing in Express.js</span>
+        <div class="code-block">const express = require('express');
+const app = express();
+ 
+app.get('/', (req, res) => res.send('Home Page'));
+app.get('/about', (req, res) => res.send('About Page'));
+app.post('/submit', (req, res) => res.send('Form submitted'));
+app.put('/update/:id', (req, res) => res.send('Updated ' + req.params.id));
+app.delete('/delete/:id', (req, res) => res.send('Deleted'));
+ 
+app.listen(3000, () => console.log('Server on port 3000'));</div>
+        <span class="label-teal">HTTP Cookies with cookie-parser</span>
+        <div class="code-block">const cookieParser = require('cookie-parser');
+app.use(cookieParser());
+ 
+// Set a cookie
+app.get('/setcookie', (req, res) => {
+  res.cookie('username', 'Alice', {
+    maxAge: 900000,     // 15 minutes
+    httpOnly: true      // Not accessible via JS (XSS protection)
+  });
+  res.send('Cookie has been set');
+});
+ 
+// Read cookies
+app.get('/getcookie', (req, res) => {
+  res.json(req.cookies); // { username: 'Alice' }
+});</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">A2</span>
+        <span class="q-text">Authentication in Express.js — full implementation with bcrypt and JWT.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">npm install express bcrypt jsonwebtoken</div>
+        <div class="code-block">const express = require('express');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const app = express();
+app.use(express.json());
+ 
+const users = []; // In production, use a database
+const SECRET = 'superSecretKey123';
+ 
+// REGISTER: Hash password before storing
+app.post('/register', async (req, res) => {
+  const { username, password } = req.body;
+  const hashed = await bcrypt.hash(password, 10); // saltRounds = 10
+  users.push({ username, password: hashed });
+  res.status(201).json({ message: 'User registered successfully' });
+});
+ 
+// LOGIN: Verify password and issue JWT
+app.post('/login', async (req, res) => {
+  const user = users.find(u => u.username === req.body.username);
+  if (!user || !(await bcrypt.compare(req.body.password, user.password))) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  const token = jwt.sign({ username: user.username }, SECRET, { expiresIn: '1h' });
+  res.json({ token });
+});
+ 
+// PROTECTED ROUTE: Verify JWT middleware
+const authMiddleware = (req, res, next) => {
+  const token = req.headers['authorization']?.split(' ')[1];
+  if (!token) return res.status(403).json({ error: 'Token required' });
+  try {
+    req.user = jwt.verify(token, SECRET);
+    next();
+  } catch {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+};
+ 
+app.get('/dashboard', authMiddleware, (req, res) => {
+  res.json({ message: `Welcome, ${req.user.username}!` });
+});
+ 
+app.listen(3000);</div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">A3</span>
+        <span class="q-text">Callbacks vs Events in Node.js — differences explained.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Callbacks</span>
+        <div class="code-block">function greet(name, callback) {
+  console.log('Hello, ' + name);
+  callback(); // Execute the passed function
+}
+greet('Alice', () => console.log('Callback executed!'));</div>
+        <span class="label-teal">Events</span>
+        <div class="code-block">const EventEmitter = require('events');
+const emitter = new EventEmitter();
+emitter.on('greet', (name) => console.log('Hello,', name, '!'));
+emitter.emit('greet', 'Bob');</div>
+        <table class="comparison-table">
+          <tr><th>Feature</th><th>Callbacks</th><th>Events</th></tr>
+          <tr><td>Invocation</td><td>Passed as argument, called directly</td><td>Triggered when emitted</td></tr>
+          <tr><td>Coupling</td><td>Tightly coupled (caller must pass function)</td><td>Loosely coupled (subscribe independently)</td></tr>
+          <tr><td>Multiple Handlers</td><td>One handler per call</td><td>Multiple listeners per event</td></tr>
+          <tr><td>Use Case</td><td>Single async operation completion</td><td>Event-driven systems, pub-sub patterns</td></tr>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">A4</span>
+        <span class="q-text">Expiring sessions after one minute in Express.js.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <div class="code-block">npm install express-session</div>
+        <div class="code-block">const session = require('express-session');
+const express = require('express');
+const app = express();
+ 
+app.use(session({
+  secret: 'session-secret-key',
+  resave: false,
+  saveUninitialized: true,
+  cookie: { maxAge: 60000 } // 60,000 ms = 1 minute
+}));
+ 
+app.get('/', (req, res) => {
+  if (req.session.views) {
+    req.session.views++;
+    res.send(`Page views this session: ${req.session.views}`);
+  } else {
+    req.session.views = 1;
+    res.send('Welcome! First visit. Session expires in 1 minute.');
+  }
+});
+ 
+app.listen(3000);</div>
+        <div class="margin-note"><span class="pencil">✏️</span><span>After 1 minute, the session cookie expires and <span class="kw">req.session.views</span> resets to undefined on the next request.</span></div>
+      </div>
+    </div>
+ 
+    <div class="question-block">
+      <div class="question-header" onclick="toggleAnswer(this)">
+        <span class="q-number">A5</span>
+        <span class="q-text">Sending HTML response from server to client — Node.js vs Express comparison.</span>
+        <span class="toggle-icon">▶</span>
+      </div>
+      <div class="answer-box">
+        <span class="label-teal">Using Raw Node.js HTTP Module</span>
+        <div class="code-block">const http = require('http');
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/html' });
+  res.end(`
+    <html>
+      <body>
+        <h1>Hello from Node.js!</h1>
+        <p>Served using the http module</p>
+      </body>
+    </html>
+  `);
+});
+server.listen(5000);</div>
+        <span class="label-teal">Using Express.js</span>
+        <div class="code-block">const express = require('express');
+const app = express();
+ 
+app.get('/', (req, res) => {
+  res.send('<h1>Hello from Express.js!</h1><p>Much simpler!</p>');
+});
+ 
+// Or send a file
+app.get('/page', (req, res) => {
+  res.sendFile(__dirname + '/public/index.html');
+});
+ 
+app.listen(3000, () => console.log('Express running on port 3000'));</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+</main>
+ 
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+ 
+function toggleAnswer(header) {
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  const box = header.nextElementSibling;
+  box.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
